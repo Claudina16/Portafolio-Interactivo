@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Archive, Code2, Download, ExternalLink, Loader2, X } from 'lucide-react';
-import { useSiteContent } from '../context/SiteContentContext';
+import { resolveAssetUrl, useSiteContent } from '../context/SiteContentContext';
 import {
   generateHtmlCssBundle,
   LOCAL_IMAGES_TO_BUNDLE,
@@ -39,9 +39,13 @@ export default function HtmlCssDownloadModal() {
     setIsPackaging(true);
     setStatusMsg(null);
     try {
+      const baseOrigin = new URL(
+        import.meta.env.BASE_URL || '/',
+        window.location.origin,
+      ).href.replace(/\/$/, '');
       const portableFiles = generateHtmlCssBundle(content, {
         useRelativeLocalImages: true,
-        aistudioOrigin: window.location.origin,
+        aistudioOrigin: baseOrigin,
       });
 
       const entries: ZipEntryInput[] = Object.entries(portableFiles).map(
@@ -75,7 +79,7 @@ export default function HtmlCssDownloadModal() {
       await Promise.all(
         LOCAL_IMAGES_TO_BUNDLE.map(async (imgPath) => {
           try {
-            const resp = await fetch(imgPath);
+            const resp = await fetch(resolveAssetUrl(imgPath));
             if (!resp.ok) return;
             const buf = new Uint8Array(await resp.arrayBuffer());
             const zipRelPath = imgPath.replace(/^\/src\//, '');
@@ -191,7 +195,7 @@ export default function HtmlCssDownloadModal() {
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE2D6] pt-4">
           <a
-            href="/html-css/index.html"
+            href={resolveAssetUrl('/html-css/index.html')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0E5A5A] hover:underline"

@@ -15,6 +15,7 @@ import {
   INTERVIEW_QUESTIONS,
   SEMAFORO_ZONES,
 } from '../data/diplomadoData';
+import { resolveAssetUrl } from '../context/SiteContentContext';
 
 const BREATH_PHASES = [
   { label: 'Inhala suave', duration: 4 },
@@ -88,7 +89,7 @@ export default function TransversalToolsSection() {
                 </h3>
               </div>
               <a
-                href="/assets/aistudio/Herramientas_para_la_Busqueda_de_Empleo.__EFCI_09e3035b.pdf"
+                href={resolveAssetUrl('/assets/aistudio/Herramientas_para_la_Busqueda_de_Empleo.__EFCI_09e3035b.pdf')}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs font-semibold text-[#0E5A5A] underline-offset-4 hover:underline"
@@ -216,7 +217,7 @@ export default function TransversalToolsSection() {
                 </p>
               </div>
               <a
-                href="/assets/aistudio/SEMAFORO_BORCHURE_331e78a0.pdf"
+                href={resolveAssetUrl('/assets/aistudio/SEMAFORO_BORCHURE_331e78a0.pdf')}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs font-semibold text-[#0E5A5A] underline-offset-4 hover:underline"

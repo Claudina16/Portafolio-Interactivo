@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Maximize2, ArrowUpRight, Pencil } from 'lucide-react';
 import { MASTER_VISUALS } from '../data/diplomadoData';
-import { useSiteContent } from '../context/SiteContentContext';
+import { resolveAssetUrl, useSiteContent } from '../context/SiteContentContext';
 
 interface ProgramMapSectionProps {
   onSelectModuleAndScroll: (moduleId: number) => void;
@@ -105,7 +105,7 @@ export default function ProgramMapSection({
                     <div className="flex min-w-0 items-start gap-4">
                       <div className="h-14 w-16 shrink-0 overflow-hidden rounded-lg border border-[#E3DACF] bg-[#EFE8DD]">
                         <img
-                          src={mod.illustration}
+                          src={resolveAssetUrl(mod.illustration)}
                           alt={mod.title}
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
@@ -171,7 +171,7 @@ export default function ProgramMapSection({
                 className="group relative block w-full overflow-hidden rounded-xl border border-[#E3DACF] bg-white text-left"
               >
                 <img
-                  src={currentSrc}
+                  src={resolveAssetUrl(currentSrc)}
                   alt={currentTitle}
                   referrerPolicy="no-referrer"
                   className="w-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"

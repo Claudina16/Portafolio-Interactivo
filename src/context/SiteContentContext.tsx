@@ -75,6 +75,24 @@ interface SiteContentContextValue {
 
 const SiteContentContext = createContext<SiteContentContextValue | null>(null);
 
+export function resolveAssetUrl(url: string | undefined): string {
+  if (!url) return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  const base = import.meta.env.BASE_URL || '/';
+  if (
+    trimmed.startsWith('/src/assets/') ||
+    trimmed.startsWith('/assets/') ||
+    trimmed.startsWith('/html-css/')
+  ) {
+    if (base !== '/' && trimmed.startsWith(base)) {
+      return trimmed;
+    }
+    return `${base.replace(/\/$/, '')}${trimmed}`;
+  }
+  return trimmed;
+}
+
 export function sanitizeMediaUrl(url: string | undefined): string {
   if (!url) return '';
   const trimmed = url.trim();
@@ -88,7 +106,7 @@ export function sanitizeMediaUrl(url: string | undefined): string {
     trimmed.startsWith('data:audio/') ||
     trimmed.startsWith('data:application/pdf')
   ) {
-    return trimmed;
+    return resolveAssetUrl(trimmed);
   }
   return '';
 }
@@ -232,9 +250,22 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   const [ownerPromptOpen, setOwnerPromptOpen] = useState(false);
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [isEditModeState, setIsEditModeState] = useState(false);
-  const [activePageId, setActivePageId] = useState<string>('home');
+  const [activePageId, setActivePageId] = useState<string>(() => {
+    const rawHash = window.location.hash.replace(/^#/, '').trim();
+    if (!rawHash || rawHash === 'inicio') return 'home';
+    return rawHash;
+  });
   const [editorTarget, setEditorTarget] = useState<ActiveEditorTarget>(null);
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const rawHash = window.location.hash.replace(/^#/, '').trim();
+      setActivePageId(!rawHash || rawHash === 'inicio' ? 'home' : rawHash);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -319,6 +350,10 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
 
   const navigateToPage = useCallback((pageId: string) => {
     setActivePageId(pageId);
+    const nextHash = pageId === 'home' ? '#inicio' : `#${pageId}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 

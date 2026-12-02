@@ -34,6 +34,8 @@ export interface HtmlCssExportOptions {
   useRelativeLocalImages?: boolean;
   /** Prepends origin to `/assets/aistudio/...` links so PDFs/infographics load when opened via file:// */
   aistudioOrigin?: string;
+  /** Prefixes `/src/assets/...` and `/assets/...` (e.g. '..' when placed in /html-css/) */
+  relativeAssetPrefix?: string;
 }
 
 function safeHref(url: string | undefined, opts?: HtmlCssExportOptions): string {
@@ -45,11 +47,17 @@ function safeHref(url: string | undefined, opts?: HtmlCssExportOptions): string 
     trimmed = trimmed.replace(/^\/src\//, '');
   } else if (opts?.aistudioOrigin && trimmed.startsWith('/assets/aistudio/')) {
     trimmed = `${opts.aistudioOrigin.replace(/\/$/, '')}${trimmed}`;
+  } else if (
+    opts?.relativeAssetPrefix &&
+    (trimmed.startsWith('/src/assets/') || trimmed.startsWith('/assets/'))
+  ) {
+    trimmed = `${opts.relativeAssetPrefix.replace(/\/$/, '')}${trimmed}`;
   }
 
   if (
     trimmed.startsWith('/') ||
     trimmed.startsWith('assets/') ||
+    trimmed.startsWith('../') ||
     trimmed.startsWith('https://') ||
     trimmed.startsWith('http://') ||
     trimmed.startsWith('data:image/') ||

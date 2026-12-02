@@ -6,6 +6,7 @@ import {
   SCAMPER_STEPS,
   SIX_HATS,
 } from '../data/diplomadoData';
+import { resolveAssetUrl } from '../context/SiteContentContext';
 
 type LabTab = 'sombreros' | 'scamper' | 'herramientas';
 
@@ -48,7 +49,7 @@ export default function CreativityLabSection() {
           </div>
 
           <a
-            href="/assets/aistudio/Herramientas_para_lacreatividad__2__bed38451.pdf"
+            href={resolveAssetUrl('/assets/aistudio/Herramientas_para_lacreatividad__2__bed38451.pdf')}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 self-start whitespace-nowrap shrink-0 rounded-xl border border-[#D4C9BA] bg-[#FAF7F2] px-4 py-2.5 text-xs font-semibold text-[#1C1B19] transition-colors duration-150 hover:border-[#0E5A5A] hover:text-[#0E5A5A]"

@@ -6,6 +6,7 @@ import {
   MUNICIPAL_MANAGEMENTS,
   type InstitutionItem,
 } from '../data/diplomadoData';
+import { resolveAssetUrl } from '../context/SiteContentContext';
 
 const INSTITUTION_CATEGORIES: Array<'Todas' | InstitutionItem['category']> = [
   'Todas',
@@ -149,7 +150,7 @@ export default function MunicipalHubSection() {
               </div>
 
               <a
-                href={activeManagement.pdfUrl}
+                href={resolveAssetUrl(activeManagement.pdfUrl)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#0E5A5A] px-4 py-2 text-xs font-semibold text-[#0E5A5A] transition-colors duration-150 hover:bg-[#0E5A5A] hover:text-white"
@@ -223,7 +224,7 @@ export default function MunicipalHubSection() {
               </div>
 
               <a
-                href="/assets/aistudio/GU_A_DE_INSTITUCIONES_a7f15205.pdf"
+                href={resolveAssetUrl('/assets/aistudio/GU_A_DE_INSTITUCIONES_a7f15205.pdf')}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#D4C9BA] bg-[#FAF7F2] px-3.5 py-2 text-xs font-semibold text-[#1C1B19] hover:border-[#0E5A5A]"

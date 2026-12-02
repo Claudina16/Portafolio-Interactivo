@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { X, Download } from 'lucide-react';
+import { sanitizeMediaUrl } from '../context/SiteContentContext';
 
 interface ImageLightboxProps {
   src: string | null;
@@ -23,7 +24,8 @@ export default function ImageLightbox({
     return () => window.removeEventListener('keydown', handleKey);
   }, [src, onClose]);
 
-  if (!src) return null;
+  const resolvedSrc = sanitizeMediaUrl(src ?? undefined);
+  if (!src || !resolvedSrc) return null;
 
   return (
     <div
@@ -46,7 +48,7 @@ export default function ImageLightbox({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href={src}
+              href={resolvedSrc}
               download
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-white/10"
             >
@@ -66,7 +68,7 @@ export default function ImageLightbox({
 
         <div className="clean-scroll flex-1 overflow-auto bg-[#121110] p-4 flex items-center justify-center">
           <img
-            src={src}
+            src={resolvedSrc}
             alt={title}
             referrerPolicy="no-referrer"
             className="max-h-[78vh] w-auto rounded-lg object-contain"

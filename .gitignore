@@ -7,6 +7,4 @@ coverage/
 *.zip
 .env*
 !.env.example
-# Archivos multimedia pesados (~193 MB) exceden el límite de subida directa por API a GitHub;
-# permanecen activos en el proyecto y la app en vivo.
 public/assets/aistudio/
