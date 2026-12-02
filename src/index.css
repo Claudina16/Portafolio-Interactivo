@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --app-bg: #FAF7F2;
+  --app-text: #1C1B19;
+  --app-primary: #0E5A5A;
+  --app-accent: #C84B31;
+}
+
+@theme {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--app-bg);
+    color: var(--app-text);
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--app-primary);
+    color: #ffffff;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar for interactive selector bars */
+.clean-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.clean-scroll::-webkit-scrollbar-thumb {
+  background: #D7CEC2;
+  border-radius: 9999px;
+}
+.clean-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B8ACA0;
+}

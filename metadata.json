@@ -1,0 +1,6 @@
+{
+  "name": "EFCI Guatemala — Diplomado de Facilitadoras de la Creatividad e Innovación",
+  "description": "Plataforma interactiva de aprendizaje del Diplomado de Facilitadoras de la Creatividad e Innovación (EFCI Guatemala): 5 módulos, 13 sesiones, herramientas creativas, gestión municipal y microproyectos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

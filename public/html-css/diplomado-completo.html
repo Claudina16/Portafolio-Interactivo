@@ -1,0 +1,2074 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EFCI Guatemala — Versión HTML y CSS Completa</title>
+  <meta name="description" content="Recorrido interactivo por los aprendizajes, dinámicas de grupo, metodologías creativas y rutas de articulación municipal construidas para transformar comunidades desde el ser, la palabra asertiva y la acción colectiva." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* EFCI Guatemala — Hoja de estilos HTML + CSS */
+:root {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --app-bg: #FAF7F2;
+  --app-text: #1C1B19;
+  --app-primary: #0E5A5A;
+  --app-accent: #C84B31;
+  --border-soft: #e3dacf;
+  --border-card: #dfd5c8;
+  --surface: #ffffff;
+  --surface-warm: #faf7f2;
+  --muted: #524e48;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+main {
+  flex: 1;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-accent);
+}
+
+.eyebrow-primary {
+  color: var(--app-primary);
+}
+
+.section {
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.section-white {
+  background-color: var(--surface);
+}
+
+.section-header {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.section-desc {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(250, 247, 242, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-color: #240f2a;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.brand-badge {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--app-primary);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.brand-logo-img {
+  height: 2rem;
+  max-width: 120px;
+  object-fit: contain;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--app-primary);
+}
+
+.nav-link.is-active {
+  color: var(--app-primary);
+  border-bottom-color: var(--app-primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.15rem;
+  border-radius: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn-primary {
+  background-color: var(--app-primary);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--app-text);
+  border-color: var(--border-card);
+}
+
+/* Grids & Cards */
+.grid-2 {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.grid-4 {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.card-warm {
+  background-color: var(--surface-warm);
+}
+
+/* Hero */
+.hero-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.hero-title {
+  margin-top: 0.75rem;
+  font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.hero-desc {
+  margin-top: 1.1rem;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.hero-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.metrics-grid {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+}
+
+.metric-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--app-primary);
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.media-frame {
+  background-color: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: 1.15rem;
+  padding: 0.75rem;
+}
+
+.media-frame img {
+  width: 100%;
+  border-radius: 0.8rem;
+  object-fit: cover;
+}
+
+.media-caption {
+  margin-top: 0.65rem;
+  padding: 0 0.35rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Intro & Acknowledgment */
+.intro-box {
+  background-color: var(--surface-warm);
+  border: 1px solid #eae2d6;
+  border-radius: 1.15rem;
+  padding: 2rem;
+}
+
+.intro-box h2 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+}
+
+.intro-box p.body-text {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  max-width: 52rem;
+}
+
+.ack-gallery {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.ack-figure {
+  margin: 0;
+  border: 1px solid var(--border-card);
+  border-radius: 1rem;
+  background-color: var(--surface-warm);
+  padding: 0.5rem;
+}
+
+.ack-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.ack-figure figcaption {
+  padding: 0.55rem 0.4rem 0.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.logos-strip {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e7dfd3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--surface-warm);
+  border: 1px solid #efe8dd;
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.9rem;
+}
+
+.logo-item img {
+  height: 2.4rem;
+  max-width: 130px;
+  object-fit: contain;
+}
+
+/* Sessions & Modules */
+.module-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid #e7dfd3;
+}
+
+.module-row:first-child {
+  border-top: 1px solid #e7dfd3;
+}
+
+.module-thumb {
+  width: 4.5rem;
+  height: 3.75rem;
+  border-radius: 0.6rem;
+  object-fit: cover;
+  border: 1px solid var(--border-soft);
+  flex-shrink: 0;
+}
+
+.session-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.session-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-card);
+  background-color: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.session-jump:hover {
+  border-color: var(--app-primary);
+  color: var(--app-primary);
+}
+
+.session-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: 1.15rem;
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.session-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid #eee6da;
+}
+
+.session-quote {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--app-accent);
+  background-color: var(--surface-warm);
+  border-radius: 0 0.65rem 0.65rem 0;
+  font-style: italic;
+}
+
+.session-body-grid {
+  margin-top: 1.35rem;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+}
+
+.concept-card {
+  border: 1px solid #eae2d6;
+  background-color: var(--surface-warm);
+  border-radius: 0.85rem;
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.85rem;
+}
+
+.concept-card h4 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.concept-card ul,
+.dynamic-card ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  color: #3f3b36;
+}
+
+.dynamic-card {
+  border: 1px solid #d5e4e1;
+  background-color: #f3f9f8;
+  border-radius: 0.85rem;
+  padding: 1rem 1.15rem;
+  margin-top: 0.85rem;
+}
+
+.session-visuals {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.visual-box {
+  border: 1px solid var(--border-card);
+  background-color: var(--surface-warm);
+  border-radius: 0.85rem;
+  padding: 0.6rem;
+}
+
+.visual-box img {
+  width: 100%;
+  border-radius: 0.55rem;
+}
+
+.visual-box figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Tables & Lists */
+.clean-list {
+  margin: 0.65rem 0 0;
+  padding-left: 1.2rem;
+  color: #3f3b36;
+  font-size: 0.92rem;
+}
+
+.clean-list li + li {
+  margin-top: 0.35rem;
+}
+
+.hat-swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 0.2rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  vertical-align: middle;
+  margin-right: 0.45rem;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--app-bg);
+  border-top: 1px solid var(--border-soft);
+  padding: 2.5rem 0;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  font-size: 0.82rem;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media print {
+  .site-header {
+    position: static;
+  }
+  .btn,
+  .session-nav-pills {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="#inicio">
+      <span class="brand-badge">EFCI</span>
+      <span>EFCI Guatemala</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="nav-link is-active" href="#inicio">Inicio</a>
+      <a class="nav-link" href="#sesiones">Módulos y Sesiones</a>
+      <a class="nav-link" href="#caja-creativa">Caja Creativa</a>
+      <a class="nav-link" href="#gestion-municipal">Gestión Municipal</a>
+      <a class="nav-link" href="#empleo-prevencion">Empleo y Prevención</a>
+    </nav>
+
+    <a class="btn btn-primary" href="#sesiones">Módulos y Sesiones</a>
+  </div>
+</header>
+<main>
+<section id="inicio" class="section">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Diplomado EFCI · Guatemala · Memoria Interactiva</p>
+      <h1 class="hero-title">Facilitadoras de la Creatividad e Innovación</h1>
+      <p class="hero-desc">Recorrido interactivo por los aprendizajes, dinámicas de grupo, metodologías creativas y rutas de articulación municipal construidas para transformar comunidades desde el ser, la palabra asertiva y la acción colectiva.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#sesiones">Navegar las 14 Sesiones</a>
+        <a class="btn btn-secondary" href="#caja-creativa">Caja de Herramientas</a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-value">05</div>
+          <div class="metric-label">Módulos formativos</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">14</div>
+          <div class="metric-label">Sesiones vivenciales</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">10</div>
+          <div class="metric-label">Herramientas creativas</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value">05</div>
+          <div class="metric-label">Gerencias municipales</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-frame">
+      <img src="/src/assets/images/hero_diplomado_creatividad_1796183232939.jpg" alt="Espíritu del diplomado: escucha, diseño colaborativo e identidad local" referrerpolicy="no-referrer" />
+      <div class="media-caption">
+        <span>Espíritu del diplomado: escucha, diseño colaborativo e identidad local</span>
+        <strong style="font-family: var(--font-mono); color: var(--app-primary);">Módulos 01 — 05</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" aria-label="Introducción al diplomado">
+  <div class="container">
+    <div class="intro-box">
+      <p class="eyebrow">¿Qué es este Diplomado?</p>
+      <h2>Aprender creando, facilitar escuchando y transformar en comunidad</h2>
+      <p class="body-text">El Diplomado de Facilitadores de la Creatividad y de la Innovación es un espacio formativo cercano y vivencial pensado para despertar tu potencial creativo, fortalecer el liderazgo desde el ser y brindarte herramientas prácticas —desde comunicación asertiva hasta gestión municipal— para convertir buenas ideas en microproyectos reales al servicio de tu entorno.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" aria-label="Agradecimiento al respaldo institucional y alianzas">
+  <div class="container">
+    <div class="grid-2" style="align-items: center;">
+      <div>
+        <p class="eyebrow">Agradecimiento Institucional y Alianzas</p>
+        <h2 class="section-title">Gracias por impulsar la creatividad y el liderazgo comunitario</h2>
+        <p class="section-desc">Expresamos nuestro más sincero agradecimiento al respaldo institucional de la Municipalidad de Guatemala, sus Gerencias Municipales, la Dirección Municipal de la Mujer, el cuerpo docente facilitador y todas las organizaciones aliadas que sumaron tiempo, saberes y confianza para hacer realidad cada sesión de este diplomado.</p>
+      </div>
+      <div class="ack-gallery">
+        <figure class="ack-figure">
+          <img src="/src/assets/images/agradecimiento_alianzas_efci_1796192270037.jpg" alt="Alianzas vivas entre ciudadanía, comunidad e instituciones" referrerpolicy="no-referrer" />
+          <figcaption>Alianzas vivas entre ciudadanía, comunidad e instituciones</figcaption>
+        </figure>
+        <figure class="ack-figure">
+          <img src="/src/assets/images/regenerated_image_1796241009999.png" alt="Colaboración compartida que hace florecer nuevos proyectos" referrerpolicy="no-referrer" />
+          <figcaption>Colaboración compartida que hace florecer nuevos proyectos</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Secciones del Diplomado</p>
+      <h2 class="section-title">Explora cada área temática en su propia página</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <p class="eyebrow">Página 01</p>
+        <h3 style="margin-top: 0.5rem; font-size: 1.25rem;">Módulos y Sesiones</h3>
+        <p class="section-desc">Arquitectura de los 5 módulos, mapa mental global y las 14 sesiones con sus infografías, dinámicas vivenciales y recursos.</p>
+        <div style="margin-top: 1rem;">
+          <a class="btn btn-primary" href="#sesiones">Abrir Módulos y Sesiones</a>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Página 02</p>
+        <h3 style="margin-top: 0.5rem; font-size: 1.25rem;">Caja Creativa</h3>
+        <p class="section-desc">Seis Sombreros para Pensar, matriz SCAMPER y las 10 herramientas creativas del Manual de Facilitación.</p>
+        <div style="margin-top: 1rem;">
+          <a class="btn btn-primary" href="#caja-creativa">Abrir Caja Creativa</a>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Página 03</p>
+        <h3 style="margin-top: 0.5rem; font-size: 1.25rem;">Gestión Municipal y Microproyectos</h3>
+        <p class="section-desc">Las 5 Gerencias de la Municipalidad de Guatemala, ciclo de microproyectos en 5 pasos y directorio nacional de instituciones.</p>
+        <div style="margin-top: 1rem;">
+          <a class="btn btn-primary" href="#gestion-municipal">Abrir Gestión Municipal</a>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Página 04</p>
+        <h3 style="margin-top: 0.5rem; font-size: 1.25rem;">Empleo y Prevención</h3>
+        <p class="section-desc">Pilares de empleabilidad, reglas ATS para CV, guía de respiración 4-4-4-4 y El Semáforo del Riesgo.</p>
+        <div style="margin-top: 1rem;">
+          <a class="btn btn-primary" href="#empleo-prevencion">Abrir Empleo y Prevención</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="sesiones" class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Arquitectura Curricular</p>
+      <h1 class="section-title">Cinco módulos conectados del ser interior al impacto comunitario</h1>
+      <p class="section-desc">Cada módulo articula identidad personal, técnicas creativas de facilitación, lectura crítica de Guatemala, gestión municipal y diseño de microproyectos.</p>
+    </div>
+
+    <div class="grid-2" style="align-items: start;">
+      <div>
+        <div class="module-row">
+          <img class="module-thumb" src="/src/assets/images/modulo_raices_identidad_1796183234155.jpg" alt="Identidad, Liderazgo y Orígenes" referrerpolicy="no-referrer" />
+          <div>
+            <p class="eyebrow eyebrow-primary">Módulo 01 · Sesiones 01, 02, 03</p>
+            <h3 style="margin-top: 0.25rem; font-size: 1.1rem;">Identidad, Liderazgo y Orígenes</h3>
+            <p style="margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted);">Fortalece la autoestima, el reconocimiento de derechos humanos y la conexión con la historia territorial de Guatemala para liderar desde el ser.</p>
+          </div>
+        </div>
+        <div class="module-row">
+          <img class="module-thumb" src="/src/assets/images/modulo_liderazgo_comunicacion_1796183235906.jpg" alt="Desarrollo Creativo y Comunicación" referrerpolicy="no-referrer" />
+          <div>
+            <p class="eyebrow eyebrow-primary">Módulo 02 · Sesiones 04, 05, 06, 07</p>
+            <h3 style="margin-top: 0.25rem; font-size: 1.1rem;">Desarrollo Creativo y Comunicación</h3>
+            <p style="margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted);">Despierta el pensamiento divergente, vence bloqueos creativos, practica las 7 Cs de la comunicación asertiva y gestiona talentos en equipo.</p>
+          </div>
+        </div>
+        <div class="module-row">
+          <img class="module-thumb" src="/src/assets/images/modulo_pensamiento_creativo_1796183235375.jpg" alt="Ciudadanía y Facilitación Avanzada" referrerpolicy="no-referrer" />
+          <div>
+            <p class="eyebrow eyebrow-primary">Módulo 03 · Sesiones 08, 09, 10</p>
+            <h3 style="margin-top: 0.25rem; font-size: 1.1rem;">Ciudadanía y Facilitación Avanzada</h3>
+            <p style="margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted);">Analiza la realidad nacional con sentido crítico y domina metodologías como Seis Sombreros, SCAMPER y modelos de emprendimiento con impacto.</p>
+          </div>
+        </div>
+        <div class="module-row">
+          <img class="module-thumb" src="/src/assets/images/modulo_ciudadania_ciudad_1796183236526.jpg" alt="Gestión Pública Municipal" referrerpolicy="no-referrer" />
+          <div>
+            <p class="eyebrow eyebrow-primary">Módulo 04 · Sesiones 11</p>
+            <h3 style="margin-top: 0.25rem; font-size: 1.1rem;">Gestión Pública Municipal</h3>
+            <p style="margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted);">Conecta las necesidades comunitarias con las 5 gerencias de la Municipalidad de Guatemala y los canales de participación ciudadana.</p>
+          </div>
+        </div>
+        <div class="module-row">
+          <img class="module-thumb" src="/src/assets/images/modulo_microproyectos_impacto_1796183236458.jpg" alt="Microproyectos y Sostenibilidad" referrerpolicy="no-referrer" />
+          <div>
+            <p class="eyebrow eyebrow-primary">Módulo 05 · Sesiones 12, 13, 14</p>
+            <h3 style="margin-top: 0.25rem; font-size: 1.1rem;">Microproyectos y Sostenibilidad</h3>
+            <p style="margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted);">Diseña microproyectos con metas SMART, articula alianzas institucionales, optimiza tu empleabilidad y promueve relaciones seguras.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns: 1fr;">
+        <figure class="ack-figure">
+          <img src="/assets/aistudio/Ruta_Formativa_EFCI___ndice_General_44f2bdde.png" alt="Ruta Formativa EFCI" style="aspect-ratio: auto;" referrerpolicy="no-referrer" />
+          <figcaption>Ruta Formativa EFCI — Índice General de Aprendizaje</figcaption>
+        </figure>
+        <figure class="ack-figure">
+          <img src="/assets/aistudio/NotebookLM_Mind_Map_98f680e2.png" alt="Mapa Mental Global EFCI" style="aspect-ratio: auto;" referrerpolicy="no-referrer" />
+          <figcaption>Mapa Mental Integral del Diplomado EFCI Guatemala</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow eyebrow-primary">Explorador de Contenidos</p>
+      <h2 class="section-title">Navega las 14 sesiones paso a paso</h2>
+      <p class="section-desc">Selecciona un módulo o busca un concepto clave para explorar sus dinámicas vivenciales, infografías oficiales e ilustraciones del espíritu creativo.</p>
+    </div>
+
+    <nav class="session-nav-pills" aria-label="Índice rápido de sesiones">
+      <a class="session-jump" href="#sesion-01">S01 · Identidad, Autoestima y Liderazgo Personal</a>
+      <a class="session-jump" href="#sesion-02">S02 · Liderazgo Femenino y Orígenes</a>
+      <a class="session-jump" href="#sesion-03">S03 · Mis Raíces y Visión a Futuro</a>
+      <a class="session-jump" href="#sesion-04">S04 · Iniciación a la Creatividad</a>
+      <a class="session-jump" href="#sesion-05">S05 · Liderazgo Creativo y Tres Caminos del Ser</a>
+      <a class="session-jump" href="#sesion-06">S06 · Comunicación Asertiva y Las 7 Cs</a>
+      <a class="session-jump" href="#sesion-07">S07 · Dinámicas de Grupo y Gestión de Talentos</a>
+      <a class="session-jump" href="#sesion-08">S08 · Realidad Nacional y Participación Ciudadana</a>
+      <a class="session-jump" href="#sesion-09">S09 · Facilitación, Creatividad e Innovación</a>
+      <a class="session-jump" href="#sesion-10">S10 · Emprendedores Empresariales, Sociales y Culturales</a>
+      <a class="session-jump" href="#sesion-11">S11 · Articulación Municipal e Institucional</a>
+      <a class="session-jump" href="#sesion-12">S12 · Diseño de Microproyectos y Alianzas</a>
+      <a class="session-jump" href="#sesion-13">S13 · Empleabilidad, Proyección y Prevención</a>
+      <a class="session-jump" href="#sesion-14">S14 · Sensibilidad e Inclusión: Discapacidad Visual y Cultura Sorda</a>
+    </nav>
+
+    <article id="sesion-01" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 01 · Sesión 01 · Autoconocimiento y dignidad humana</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Identidad, Autoestima y Liderazgo Personal</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Del Hacer al Ser como punto de partida</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top: 1rem;">Inicia el recorrido formativo reconociendo que toda facilitadora transforma su entorno primero desde su propia identidad. Se explora la Escalera de la Autoestima, los derechos humanos como base irrenunciable y el liderazgo democrático frente al autocrático.</p>
+      <blockquote class="session-quote">“La verdadera transformación comunitaria comienza cuando pasamos de actuar por inercia a liderar desde la conciencia de quiénes somos.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Escalera de la Autoestima</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Cinco peldaños ascendentes que consolidan el valor personal:</p>
+            <ul><li>Autoconocimiento: identificar emociones, fortalezas y límites propios.</li><li>Autoconcepto: creencias que construimos sobre nuestras capacidades.</li><li>Autoevaluación: criterio justo sobre lo que aporta bienestar o desgaste.</li><li>Autoaceptación: abrazar la historia personal sin juicios paralizantes.</li><li>Autorrespeto: defender la propia dignidad y cuidar necesidades reales.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Derechos Humanos y Liderazgo</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Los derechos son innatos, irrenunciables y obligatorios. El liderazgo democrático invita a participar y escuchar, superando modelos autocráticos.</p>
+            <ul><li>Paradigma del Hacer al Ser: no solo ejecutar tareas, sino inspirar sentido.</li><li>Construcción ética de acuerdos desde la igualdad de dignidad.</li></ul>
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Mapa de Mi Escalera Interior</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Identificar en qué peldaño de la autoestima necesita fortalecerse cada participante.</p>
+            <ul><li>Dibujar los cinco peldaños y ubicar un logro real en cada nivel.</li><li>Formular una afirmación de autorrespeto compartida en círculo de escucha.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Identidad_y_liderazgo_personal_06e78402.png" alt="Infografía: Identidad y Liderazgo Personal" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Identidad y Liderazgo Personal</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_raices_identidad_1796183234155.jpg" alt="Metáfora de raíces profundas e identidad floreciente" referrerpolicy="no-referrer" />
+            <figcaption>Metáfora de raíces profundas e identidad floreciente</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-02" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 01 · Sesión 02 · Fórmula del empoderamiento integral</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Liderazgo Femenino y Orígenes</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Referentes históricos y cohesión grupal</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top: 1rem;">Analiza cinco estilos de liderazgo y profundiza en el rol histórico de las mujeres en la ciencia, los derechos humanos y la innovación social, culminando en la fórmula integradora del empoderamiento femenino.</p>
+      <blockquote class="session-quote">“Tu historia te prepara para el camino a seguir.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Estilos y Cualidades de Liderazgo</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Distinción práctica entre conducción democrática, transformacional, proactiva, autoritaria y permisiva.</p>
+            <ul><li>Habilidades clave: escucha activa, empatía, honestidad y trabajo armónico.</li><li>Referentes femeninos: Rigoberta Menchú (derechos y paz), Marie Curie (ciencia) y Karla Ruiz (emprendimiento e innovación).</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Fórmula del Empoderamiento Integral</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Ecuación central trabajada en la sesión para la autonomía de las mujeres:</p>
+            <ul><li>Derechos + Autoestima + Habilidades = Empoderamiento Integral.</li><li>Reconexión con el origen personal como motor de propósito colectivo.</li></ul>
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">El Nudo Humano</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Experimentar la cohesión grupal, el diálogo sin imposiciones y la resolución colaborativa.</p>
+            <ul><li>En círculo, cada participante toma dos manos distintas sin soltarse.</li><li>Mediante escucha activa y coordinación, el equipo desenreda el nudo hasta abrir el círculo.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Infograf_a_sobre_liderazgo_y_or_genes_bb7a2064.png" alt="Infografía: Sesión 2 — Liderazgo y Orígenes" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Sesión 2 — Liderazgo y Orígenes</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_raices_identidad_1796183234155.jpg" alt="Árbol simbólico que honra la herencia y abre nuevas rutas" referrerpolicy="no-referrer" />
+            <figcaption>Árbol simbólico que honra la herencia y abre nuevas rutas</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-03" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 01 · Sesión 03 · Del legado ancestral al horizonte a 10 años</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Mis Raíces y Visión a Futuro</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Identidad territorial guatemalteca y proyecto de vida</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top: 1rem;">Sitúa la labor de la facilitadora dentro de la riqueza pluricultural de Guatemala (4 pueblos, 25 idiomas, 22 departamentos y 340 municipios) y traduce esa raíz en un plan de futuro tangible a 1, 3, 5 y 10 años.</p>
+      <blockquote class="session-quote">“Que todos se levanten, que nadie se quede atrás. — Popol Vuh”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Contexto Territorial y Memoria Histórica</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Guatemala (108,889 km²) vista desde sus pueblos, idiomas e hitos cívicos y culturales.</p>
+            <ul><li>Hitos clave: 1524, 1821, conflicto armado (1960–1996) y Acuerdos de Paz.</li><li>Legado Nobel: Miguel Ángel Asturias (1967) y Rigoberta Menchú (1993).</li><li>Pilares del desarrollo sostenible: Sociedad, Ambiente y Economía.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Arquitectura del Futuro Personal</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Instrumentos proyectivos para pasar del deseo a compromisos medibles:</p>
+            <ul><li>Visualización guiada a 5 años.</li><li>Línea del Futuro con hitos a 1, 3 y 5 años.</li><li>Carta Personal dirigida a sí misma a 10 años.</li></ul>
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Mi Árbol de Vida</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Integrar origen, capacidades presentes y metas comunitarias en una narrativa visual.</p>
+            <ul><li>Raíces: valores familiares, lengua e historia de origen.</li><li>Tronco: fortalezas y aprendizajes que sostienen el presente.</li><li>Hojas y frutos: logros deseados y aportes para la comunidad.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Mis_Ra_ces_y_Visi_n_Futura_c5d9e8fe.png" alt="Infografía: Mis Raíces y Visión Futura" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Mis Raíces y Visión Futura</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_raices_identidad_1796183234155.jpg" alt="Tejidos territoriales y horizonte compartido de Guatemala" referrerpolicy="no-referrer" />
+            <figcaption>Tejidos territoriales y horizonte compartido de Guatemala</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-04" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 02 · Sesión 04 · Imaginar sin autocensura antes de juzgar</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Iniciación a la Creatividad</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Pensamiento divergente y superación de bloqueos</p>
+        </div>
+        <a class="btn btn-secondary" href="/assets/aistudio/Ecosistema_del_Pensamiento_Creativo_697021b1.pdf" target="_blank" rel="noopener noreferrer">Ecosistema del Pensamiento Creativo (PDF)</a>
+      </div>
+
+      <p style="margin-top: 1rem;">Desmitifica la creatividad como un don exclusivo para mostrarla como una capacidad entrenable. Contrasta pensamiento divergente y convergente, revisa los 4 bloqueos de Amabile y activa la imaginación en taller.</p>
+      <blockquote class="session-quote">“La imaginación es la base de toda actividad creadora que permite transformar la realidad cotidiana.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Cuatro Dimensiones de la Creatividad</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Evolución desde Guilford, Barron y Csikszentmihalyi hacia indicadores observables:</p>
+            <ul><li>Fluidez: generar gran cantidad de ideas en poco tiempo.</li><li>Flexibilidad: cambiar de enfoque o categoría con agilidad.</li><li>Originalidad: proponer asociaciones poco frecuentes y frescas.</li><li>Elaboración: detallar y enriquecer una idea hasta hacerla viable.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Los 4 Bloqueos Creativos (Amabile, 1996)</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Obstáculos que frenan la ideación grupal y cómo desactivarlos:</p>
+            <ul><li>Cognitivos: rigidez mental y exceso de juicio temprano.</li><li>Emocionales: miedo al ridículo, al error o a la crítica.</li><li>Culturales: creencias del tipo &quot;siempre se ha hecho así&quot;.</li><li>Ambientales: espacios rígidos o climas de poca confianza.</li></ul>
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Pareja Dispareja, Perspectiva de un Objeto y Restaurante Creativo</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Entrenar la flexibilidad asociativa y romper bloqueos bajo presión lúdica.</p>
+            <ul><li>Reimaginar usos insólitos para un objeto cotidiano desde perspectivas nuevas.</li><li>Diseñar en equipo un &quot;Restaurante Creativo&quot; resolviendo restricciones inesperadas.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Gu_a_secuencial_de_facilitaci_n_creativa_4d148f10.png" alt="Infografía: Guía Secuencial de Facilitación Creativa" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Guía Secuencial de Facilitación Creativa</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_pensamiento_creativo_1796183235375.jpg" alt="Prisma de ideas divergentes desplegándose en nuevas posibilidades" referrerpolicy="no-referrer" />
+            <figcaption>Prisma de ideas divergentes desplegándose en nuevas posibilidades</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-05" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 02 · Sesión 05 · Conocimiento, Amor y Poder al servicio común</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Liderazgo Creativo y Tres Caminos del Ser</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Aprendizaje del error y cambio de paradigma</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top: 1rem;">Explora cómo una facilitadora transforma espacios desde el SER, resignificando el error como insumo de aprendizaje y armonizando los tres arquetipos de acción: Conocimiento, Amor y Poder.</p>
+      <blockquote class="session-quote">“La paz comienza con una sonrisa. — Camino del Amor”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Los Tres Caminos del Liderazgo</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Equilibrio entre tres dimensiones complementarias en la facilitación:</p>
+            <ul><li>Camino del Conocimiento: rigor, curiosidad intelectual y apertura al aprendizaje continuo.</li><li>Camino del Amor: calidez humana, vínculo genuino y paz en el trato diario.</li><li>Camino del Poder (&quot;Trata bien a los nerds&quot;): capacidad de movilizar recursos y respetar el talento técnico.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Aprendizaje del Error y Ciudades Creativas</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Replanteamiento del fallo como retroalimentación segura y enfoque en ciudades inclusivas bajo un modelo policéntrico.</p>
+            
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Galería del Error Fértil</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Convertir experiencias difíciles en aprendizajes replicables para el grupo.</p>
+            <ul><li>Cada participante comparte un tropiezo pasado y qué habilidad nació de él.</li><li>El grupo identifica qué camino (Conocimiento, Amor o Poder) predominó en la solución.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Liderazgo_creativo_y_comunicaci_n_asertiva_64dbd1fe.png" alt="Infografía: Liderazgo Creativo y Comunicación Asertiva" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Liderazgo Creativo y Comunicación Asertiva</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_liderazgo_comunicacion_1796183235906.jpg" alt="Círculo de liderazgo consciente conectado por la escucha" referrerpolicy="no-referrer" />
+            <figcaption>Círculo de liderazgo consciente conectado por la escucha</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-06" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 02 · Sesión 06 · Expresar ideas firmes con empatía</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Comunicación Asertiva y Las 7 Cs</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Claridad, respeto y escucha sin suposiciones</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top: 1rem;">Diferencia los estilos pasivo, agresivo y asertivo en la mediación comunitaria, entrena la escucha activa libre de suposiciones y aplica las 7 Cs de la comunicación efectiva en mensajes reales.</p>
+      <blockquote class="session-quote">“Comunicar asertivamente es defender tus ideas y derechos respetando siempre la dignidad de quien escucha.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Las 7 Cs de la Comunicación Efectiva</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Siete criterios prácticos para redactar convocatorias, mensajes y acuerdos:</p>
+            <ul><li>Clara: propósito inmediato y sin ambigüedades.</li><li>Concisa: directa al punto, evitando rodeos innecesarios.</li><li>Coherente: flujo lógico entre ideas y tono.</li><li>Concreta: respaldada por datos, fechas y hechos específicos.</li><li>Completa: responde qué, quién, cuándo, dónde y para qué.</li><li>Cortés: respetuosa, constructiva e inclusiva.</li><li>Correcta: lenguaje preciso, sin errores ni suposiciones.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Estilos de Interacción</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Contraste práctico entre conducta pasiva (cede sus derechos), agresiva (invade al otro) y asertiva (expresa en primera persona desde el respeto mutuo).</p>
+            
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Reescritura de Mensajes con las 7 Cs</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Transformar comunicados confusos o tensos en mensajes comunitarios claros y asertivos.</p>
+            <ul><li>Analizar una invitación vecinal ambigua o un conflicto de horarios.</li><li>Reescribir el mensaje verificando una a una las 7 Cs antes de presentarlo.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Comunicaci_n_Asertiva_y_Liderazgo_Creativo_fe3ad954.png" alt="Infografía: Comunicación Asertiva y Liderazgo Creativo" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Comunicación Asertiva y Liderazgo Creativo</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_liderazgo_comunicacion_1796183235906.jpg" alt="Ondas armónicas de diálogo claro y asertivo" referrerpolicy="no-referrer" />
+            <figcaption>Ondas armónicas de diálogo claro y asertivo</figcaption>
+          </figure>
+          <div class="visual-box">
+            <p style="font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem;">Video de la sesión</p>
+            <video controls style="width: 100%; border-radius: 0.5rem;" src="/assets/aistudio/Las_7_Cs_de_la_comunicaci_n_efectiva_b1bf8427.mp4"></video>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article id="sesion-07" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 02 · Sesión 07 · Complementariedad de talentos Rojo, Azul y Amarillo</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Dinámicas de Grupo y Gestión de Talentos</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Del grupo autónomo al equipo de alto impacto</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top: 1rem;">Diferencia entre sumar esfuerzos individuales y construir sinergia real de equipo. Introduce la tipología de gestión creativa de talentos (Rojo, Azul y Amarillo) para asignar roles según fortalezas naturales.</p>
+      <blockquote class="session-quote">“Cuando cada talento encuentra su lugar en el equipo, la diversidad deja de ser fricción y se vuelve potencia creativa.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Grupo Autónomo vs. Equipo Colaborativo</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Mientras un grupo comparte espacio y tareas paralelas, un equipo articula propósito compartido, confianza y responsabilidad mutua.</p>
+            
+          </div>
+          <div class="concept-card">
+            <h4>Gestión Creativa de Talentos por Color</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Complementariedad funcional dentro de talleres y microproyectos:</p>
+            <ul><li>Talento Rojo (Impulso y Acción): dinamiza, toma decisiones rápidas y mueve al equipo hacia la meta.</li><li>Talento Azul (Estructura y Análisis): organiza datos, procesos, cronogramas y control de calidad.</li><li>Talento Amarillo (Ideación y Vínculo): aporta entusiasmo, creatividad, optimismo y cohesión humana.</li></ul>
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Armado de Células Tricolor</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Experimentar cómo cambian los resultados cuando se equilibran los tres talentos.</p>
+            <ul><li>Autodiagnosticar el talento predominante y el talento complementario de cada integrante.</li><li>Resolver un reto breve asignando roles de impulso (Rojo), estructura (Azul) e ideación (Amarillo).</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/NotebookLM_Mind_Map_98f680e2.png" alt="Mapa Mental General EFCI: Integración de Talentos y Sesiones" referrerpolicy="no-referrer" />
+            <figcaption>Mapa Mental General EFCI: Integración de Talentos y Sesiones</figcaption>
+          </figure>
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Ruta_Formativa_EFCI___ndice_General_44f2bdde.png" alt="Ruta Formativa EFCI — Índice General" referrerpolicy="no-referrer" />
+            <figcaption>Ruta Formativa EFCI — Índice General</figcaption>
+          </figure>
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_liderazgo_comunicacion_1796183235906.jpg" alt="Complementariedad de talentos en equipos de facilitación" referrerpolicy="no-referrer" />
+            <figcaption>Complementariedad de talentos en equipos de facilitación</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-08" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 03 · Sesión 08 · Ciudadanía activa y no partidaria</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Realidad Nacional y Participación Ciudadana</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Lectura crítica del entorno y acción cívica</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top: 1rem;">Invita a responder &quot;¿Qué Guatemala veo?&quot; desde las dimensiones social, cultural, económica, política e institucional. Promueve una ciudadanía corresponsable que supera el conformismo y la crítica pasiva.</p>
+      <blockquote class="session-quote">“La participación ciudadana realista transforma la queja aislada en propuestas organizadas con impacto vecinal.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Las 4 Dimensiones de &quot;¿Qué Guatemala veo?&quot;</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Diagnóstico integral para fundamentar proyectos con pertinencia local:</p>
+            <ul><li>Dimensión Social: acceso a educación, salud, seguridad y redes de cuidado.</li><li>Dimensión Cultural: convivencia intercultural, patrimonio y tradiciones vivas.</li><li>Dimensión Económica: empleo digno, economía local y emprendimiento femenino.</li><li>Dimensión Política e Institucional: transparencia, espacios vecinales e incidencia.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Ciudadanía Activa No Partidaria</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Ejercicio consciente de derechos y deberes cívicos en mesas de diálogo, comités comunitarios y contraloría social constructiva.</p>
+            
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">El Cangrejo al Cubo</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Reflexionar críticamente sobre conductas que frenan el avance colectivo y cómo sustituirlas por apoyo mutuo.</p>
+            <ul><li>Representar cómo el individualismo impide salir del &quot;cubo&quot; de los problemas comunes.</li><li>Construir acuerdos de sororidad y colaboración donde el avance de una impulsa a todas.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Realidad_Nacional_y_Participaci_n_Ciudadana_da457996.png" alt="Infografía: Realidad Nacional y Participación Ciudadana" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Realidad Nacional y Participación Ciudadana</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_ciudadania_ciudad_1796183236526.jpg" alt="Participación vecinal organizada para transformar el entorno urbano" referrerpolicy="no-referrer" />
+            <figcaption>Participación vecinal organizada para transformar el entorno urbano</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-09" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 03 · Sesión 09 · Catalizadora ética de procesos grupales</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Facilitación, Creatividad e Innovación</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Ecosistema del pensamiento, 4 Ps, SCAMPER y 6 Sombreros</p>
+        </div>
+        <a class="btn btn-secondary" href="/assets/aistudio/Herramientas_para_lacreatividad__2__bed38451.pdf" target="_blank" rel="noopener noreferrer">Manual Dinámico Vol. 2: 10 Herramientas (PDF)</a>
+      </div>
+
+      <p style="margin-top: 1rem;">Sesión medular del método EFCI. Distingue creatividad (pensar) de innovación (hacer valor real), presenta las 4 Ps, supera el &quot;Mitote&quot; mental y entrena herramientas concretas junto al Código Ético de la Facilitadora.</p>
+      <blockquote class="session-quote">“Facilitar no es dar todas las respuestas: es crear las condiciones para que el grupo descubra su propia genialidad.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Creatividad vs. Innovación y las 4 Ps</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Creatividad genera ideas nuevas; Innovación las convierte en soluciones reales:</p>
+            <ul><li>Persona: habilidades, curiosidad y apertura de quien crea.</li><li>Ambiente: clima psicológico y físico que habilita el diálogo.</li><li>Proceso: métodos divergentes y convergentes sin &quot;mitote&quot; ni autocensura.</li><li>Producto: solución tangible que aporta valor a la comunidad.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Código Ético del Facilitador</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Cuatro pilares que guían cada intervención en comunidad:</p>
+            <ul><li>Sencillez: lenguaje accesible sin protagonismos egoicos.</li><li>Empoderamiento del grupo: ceder la voz y fortalecer la confianza individual.</li><li>Compartir conocimientos: democratizar herramientas prácticas.</li><li>Asegurar comprensión: validar objetivos y acuerdos claros.</li></ul>
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Laboratorio de SCAMPER y Seis Sombreros</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Aplicar pensamiento paralelo y transformación sistemática sobre un reto local.</p>
+            <ul><li>Generar alternativas divergentes aplicando los verbos S-C-A-M-P-E-R.</li><li>Evaluar la viabilidad colectiva rotando por los seis sombreros de Edward de Bono.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Facilitaci_n__creatividad_e_innovaci_n_745f8418.png" alt="Infografía: Facilitación, Creatividad e Innovación (Sesión 9)" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Facilitación, Creatividad e Innovación (Sesión 9)</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_pensamiento_creativo_1796183235375.jpg" alt="Caja de herramientas creativas: prismas, sombreros y mapas mentales" referrerpolicy="no-referrer" />
+            <figcaption>Caja de herramientas creativas: prismas, sombreros y mapas mentales</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-10" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 03 · Sesión 10 · Convertir oportunidades en valor sostenible</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Emprendedores Empresariales, Sociales y Culturales</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Modelos de impacto en el ecosistema guatemalteco</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top: 1rem;">Mapea perfiles emprendedores y los clasifica en impacto económico, social y cultural tomando casos reales de Guatemala. Integra los 6 Sombreros como lente evaluativa antes de lanzar un emprendimiento.</p>
+      <blockquote class="session-quote">“Emprender con propósito une la sostenibilidad financiera con el bienestar social y la identidad cultural.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Cuatro Perfiles de Emprendimiento</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Motivaciones y roles dentro de la economía local:</p>
+            <ul><li>Por Oportunidad: detecta necesidades de mercado e innova con visión estratégica.</li><li>Por Necesidad: surge para generar ingresos inmediatos ante retos económicos.</li><li>Emprendedor Social: prioriza soluciones a problemáticas sociales o ambientales.</li><li>Intraemprendedor: impulsa mejoras innovadoras dentro de organizaciones existentes.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Ecosistema de Referentes en Guatemala</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Tres vías complementarias ilustradas con casos nacionales:</p>
+            <ul><li>Empresarial: Xelapan, Saúl E. Méndez, Molvu.</li><li>Social: Wakami, Ecofiltro.</li><li>Cultural: Yagabo, Hasta el Cielo Store.</li></ul>
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Una Oportunidad, Seis Miradas</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Validar una idea de emprendimiento combinando intuición, riesgos, datos y creatividad.</p>
+            <ul><li>Presentar una idea productiva local en 2 minutos.</li><li>Pasarla por los 6 sombreros para depurar costos, impacto humano y diferenciadores.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Tipos_y_perfiles_de_emprendimiento_d9aee1e2.png" alt="Infografía: Tipos y Perfiles de Emprendimiento" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Tipos y Perfiles de Emprendimiento</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_pensamiento_creativo_1796183235375.jpg" alt="Cruce creativo entre propósito social, cultura y modelo de negocio" referrerpolicy="no-referrer" />
+            <figcaption>Cruce creativo entre propósito social, cultura y modelo de negocio</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-11" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 04 · Sesión 11 · Gestión comunitaria estratégica ante el gobierno local</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Articulación Municipal e Institucional</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Las 5 Gerencias de la Municipalidad de Guatemala y ruta vecinal</p>
+        </div>
+        <a class="btn btn-secondary" href="/assets/aistudio/GU_A_DE_INSTITUCIONES_a7f15205.pdf" target="_blank" rel="noopener noreferrer">Guía de Instituciones Aliadas (PDF)</a>
+      </div>
+
+      <p style="margin-top: 1rem;">Descifra la estructura operativa de la Municipalidad de Guatemala a través de sus 5 gerencias, la cadena de valor público (COCODE → COMUDE → CODEDE) y los pasos precisos para canalizar solicitudes comunitarias.</p>
+      <blockquote class="session-quote">“Conocer la arquitectura institucional convierte a la facilitadora en puente efectivo entre vecinos y soluciones.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Arquitectura de las 5 Gerencias Municipales</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Competencias directas al servicio de la ciudadanía:</p>
+            <ul><li>Desarrollo Social: Dirección Municipal de la Mujer, 4 Casas de la Mujer, Munitec, Bus del Empleo y 70 cursos.</li><li>Operaciones y Obras: mantenimiento vial, espacios públicos y respuesta rápida en 5 pasos.</li><li>Administrativa (GMA): 11 dependencias, gestión por resultados (MCI/4DX) y ficha de articulación.</li><li>Planificación: visión 250 años, Distritos de Oportunidad, 36 Vecindarios Prósperos y movilidad sostenible.</li><li>Ejecutiva: relaciones públicas, cooperación internacional, competitividad y Bomberos Municipales.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Sistema de Consejos y Solicitud Efectiva</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Ruta de priorización desde COCODE comunitario hasta COMUDE y CODEDE, respondiendo 6 preguntas clave antes de presentar una gestión formal.</p>
+            
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Simulación de Ficha de Articulación</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Redactar una solicitud municipal clara indicando necesidad, ubicación, beneficiarios y gerencia competente.</p>
+            <ul><li>Identificar una problemática barrial real (iluminación, capacitación, espacio verde o seguridad vial).</li><li>Completar las 6 preguntas clave de solicitud y asignar la gerencia o alcaldía auxiliar correspondiente.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Las_5_gerencias_municipales_57dbf947.png" alt="Infografía: Las 5 Gerencias Municipales" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Las 5 Gerencias Municipales</figcaption>
+          </figure>
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Gu_a_de_gesti_n_comunitaria_municipal_fa861b80.png" alt="Guía Secuencial de Gestión Comunitaria Municipal" referrerpolicy="no-referrer" />
+            <figcaption>Guía Secuencial de Gestión Comunitaria Municipal</figcaption>
+          </figure>
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_ciudadania_ciudad_1796183236526.jpg" alt="Ciudad sostenible articulada entre gerencias municipales y vecindarios" referrerpolicy="no-referrer" />
+            <figcaption>Ciudad sostenible articulada entre gerencias municipales y vecindarios</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-12" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 05 · Sesión 12 · Convertir ideas creativas en proyectos gestionables</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Diseño de Microproyectos y Alianzas</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Ciclo de 5 pasos, metas SMART y directorio institucional</p>
+        </div>
+        <a class="btn btn-secondary" href="/assets/aistudio/GU_A_DE_INSTITUCIONES_a7f15205.pdf" target="_blank" rel="noopener noreferrer">Directorio de Instituciones en Guatemala (PDF)</a>
+      </div>
+
+      <p style="margin-top: 1rem;">Brinda una metodología concreta para estructurar microproyectos comunitarios desde el diagnóstico hasta la evaluación, integrando metas SMART, checklist de acercamiento institucional y mapeo de aliados.</p>
+      <blockquote class="session-quote">“Un microproyecto bien formulado habla el idioma de las alianzas y multiplica los recursos de la comunidad.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Ciclo de 5 Pasos del Microproyecto</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Ruta secuencial para transformar necesidades locales en acción verificable:</p>
+            <ul><li>1. Clasificación e Identificación: priorizar urgencia, alcance y viabilidad.</li><li>2. Diseño de Perfil y Metas SMART: Específicas, Medibles, Alcanzables, Relevantes y con Tiempo.</li><li>3. Organización y Ejecución: roles claros, cronograma y presupuesto transparente.</li><li>4. Informe Final y Evaluación: evidencias fotográficas, indicadores y rendición de cuentas.</li><li>5. Sostenibilidad y Agentes de Cambio: apropiación comunitaria a largo plazo.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Checklist de 9 Puntos para Alianzas</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Preparación previa para presentarse ante fundaciones, ministerios u ONG: carta formal, objetivos claros, contrapartida comunitaria y seguimiento ético.</p>
+            
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Lienzo Rápido de Meta SMART</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Aterrizar un sueño comunitario en un objetivo medible y presentable en una página.</p>
+            <ul><li>Definir población beneficiaria exacta, meta numérica y plazo de 90 días.</li><li>Seleccionar 2 instituciones aliadas del directorio nacional compatibles con la causa.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Gu_a_de_Gesti_n_de_Microproyectos_e533d738.png" alt="Infografía: Guía de Gestión de Microproyectos" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Guía de Gestión de Microproyectos</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_microproyectos_impacto_1796183236458.jpg" alt="Manos colectivas cultivando proyectos comunitarios sostenibles" referrerpolicy="no-referrer" />
+            <figcaption>Manos colectivas cultivando proyectos comunitarios sostenibles</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-13" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 05 · Sesión 13 · Preparación laboral consciente y relaciones seguras</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Empleabilidad, Proyección y Prevención</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Ejes transversales de autonomía económica y bienestar</p>
+        </div>
+        <a class="btn btn-secondary" href="/assets/aistudio/Herramientas_para_la_Busqueda_de_Empleo.__EFCI_09e3035b.pdf" target="_blank" rel="noopener noreferrer">Herramientas para la Búsqueda de Empleo (PDF)</a>
+      </div>
+
+      <p style="margin-top: 1rem;">Cierra el diplomado integrando dos ejes fundamentales para la autonomía integral de las facilitadoras: herramientas modernas de empleabilidad (CV ATS, pitch de 30s, entrevistas) y prevención de violencias mediante el Semáforo del Riesgo.</p>
+      <blockquote class="session-quote">“El liderazgo sostenible protege tanto la independencia económica como la integridad emocional y relacional.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>4 Pilares de la Empleabilidad y CV ATS</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Competencias clave y formato optimizado para sistemas de selección:</p>
+            <ul><li>Pilares: Saber (conocimientos), Saber Ser (actitud), Saber Hacer (práctica) y Querer (motivación).</li><li>Reglas ATS: archivo Nombre_Apellido_Puesto.pdf, diseño limpio sin tablas complejas y palabras clave del puesto.</li><li>Pitch de 30 segundos y Carta de Presentación (respaldada por estadísticas de impacto: 77% / 72%).</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Prevención Relacional: El Semáforo del Riesgo (RdR)</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Instrumento creado por Loretta Valle para identificar señales tempranas en vínculos personales y comunitarios desde la Zona Verde (respeto), Zona Amarilla (alertas) hasta la Zona Roja (peligro y acción).</p>
+            
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Pitch de 30s + Respiración Cuadrada 4-4-4-4</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Regular la ansiedad previa a entrevistas y comunicar valor profesional con seguridad.</p>
+            <ul><li>Practicar 2 ciclos de respiración cuadrada (4s inhalar, 4s sostener, 4s exhalar, 4s pausa).</li><li>Presentar el perfil profesional en 30 segundos destacando logros concretos.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Gu_a_Secuencial_de_Empleabilidad_1d575529.png" alt="Infografía: Guía Secuencial de Empleabilidad" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Guía Secuencial de Empleabilidad</figcaption>
+          </figure>
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Gu_a_de_Optimizaci_n_de_CV_0c74a239.png" alt="Infografía: Guía de Optimización de CV (Reglas ATS)" referrerpolicy="no-referrer" />
+            <figcaption>Infografía: Guía de Optimización de CV (Reglas ATS)</figcaption>
+          </figure>
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_microproyectos_impacto_1796183236458.jpg" alt="Crecimiento autónomo con herramientas laborales y redes de cuidado" referrerpolicy="no-referrer" />
+            <figcaption>Crecimiento autónomo con herramientas laborales y redes de cuidado</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+    <article id="sesion-14" class="session-card">
+      <div class="session-header">
+        <div>
+          <p class="eyebrow eyebrow-primary">Módulo 05 · Sesión 14 · Facilitación accesible, empatía activa y respeto sin barreras</p>
+          <h3 style="margin-top: 0.35rem; font-size: 1.45rem;">Sensibilidad e Inclusión: Discapacidad Visual y Cultura Sorda</h3>
+          <p style="margin-top: 0.2rem; color: var(--muted); font-size: 0.95rem;">Guía explicativa de accesibilidad, LENSEGUA y trato digno</p>
+        </div>
+        
+      </div>
+
+      <p style="margin-top: 1rem;">Brinda pautas prácticas para construir espacios comunitarios y formativos accesibles. Aborda la discapacidad visual —prevención, anatomía del bastón blanco, técnicas de desplazamiento y sistema Braille— junto con la Cultura Sorda, el valor lingüístico de LENSEGUA, la terminología inclusiva y los protocolos de atención.</p>
+      <blockquote class="session-quote">“La verdadera inclusión comienza cuando adaptamos nuestros espacios, palabras y formas de comunicar para que nadie quede fuera.”</blockquote>
+
+      <div class="session-body-grid">
+        <div>
+          <div class="concept-card">
+            <h4>Parte 1: Discapacidad Visual, Movilidad y Braille</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Salud visual preventiva, uso del bastón blanco, desplazamiento seguro y lectoescritura táctil:</p>
+            <ul><li>Causas y Prevención: prevención ante retinopatía diabética, glaucoma, cataratas y condiciones congénitas.</li><li>El Bastón Blanco: medida al esternón e integrado por empuñadura, caña plegable, cinta y puntera.</li><li>Técnicas de Desplazamiento: manejo en arco abierto, arco cerrado, gradas y Técnica Guía Vidente.</li><li>Sistema Braille: celda de 6 puntos en relieve con pautas positivas táctiles.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Parte 2: Cultura Sorda, LENSEGUA y Protocolos de Atención</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Identidad lingüística de la comunidad sorda y medidas prácticas de accesibilidad:</p>
+            <ul><li>Lengua de Señas (LENSEGUA): posee gramática propia, estructura espacial y variaciones regionales.</li><li>Conceptos Auditivos: distinción entre hipoacusia e implante coclear como estimulador eléctrico.</li><li>Protocolos de Atención: intérprete visible en pantalla y llamadas de atención con toques o luces.</li></ul>
+          </div>
+          <div class="concept-card">
+            <h4>Terminología Inclusiva (Qué decir y qué evitar)</h4>
+            <p style="font-size: 0.9rem; color: var(--muted);">Emplear términos respetuosos y erradicar diminutivos o expresiones paternalistas:</p>
+            <ul><li>Correcto: &quot;Persona sorda / Sordo&quot; · A evitar: &quot;Sordito / Sordomudo&quot;.</li><li>Correcto: &quot;Lengua de Señas (LENSEGUA)&quot; · A evitar: &quot;Lenguaje de señas / de mudos&quot;.</li><li>Correcto: &quot;Persona con discapacidad auditiva&quot; · A evitar: &quot;Enfermito / Especial&quot;.</li></ul>
+          </div>
+
+          <div class="dynamic-card">
+            <p class="eyebrow eyebrow-primary">Dinámica Vivencial</p>
+            <h4 style="margin-top: 0.25rem; font-size: 1rem;">Práctica de Guía Vidente y Revisión de Accesibilidad</h4>
+            <p style="margin-top: 0.25rem; font-size: 0.88rem; color: var(--muted);">Experimentar el acompañamiento respetuoso y validar que cada actividad grupal integre lenguaje y atención inclusiva.</p>
+            <ul><li>Practicar en parejas la Técnica Guía Vidente ofreciendo el brazo con naturalidad para orientar giros y gradas.</li><li>Auditar un taller comunitario asegurando terminología respetuosa, visibilidad del intérprete de LENSEGUA y señales luminosas o táctiles.</li></ul>
+          </div>
+        </div>
+
+        <div class="session-visuals">
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/assets/aistudio/Gu_a_de_Sensibilidad_e_Inclusi_n_4b16eba4.png" alt="Guía Explicativa de Sensibilidad e Inclusión: Discapacidad Visual y Cultura Sorda" referrerpolicy="no-referrer" />
+            <figcaption>Guía Explicativa de Sensibilidad e Inclusión: Discapacidad Visual y Cultura Sorda</figcaption>
+          </figure>
+          
+          <figure class="visual-box" style="margin: 0;">
+            <img src="/src/assets/images/modulo_microproyectos_impacto_1796183236458.jpg" alt="Comunidades solidarias que diseñan participación accesible para todas las personas" referrerpolicy="no-referrer" />
+            <figcaption>Comunidades solidarias que diseñan participación accesible para todas las personas</figcaption>
+          </figure>
+          
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="caja-creativa" class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Caja de Herramientas Creativas</p>
+      <h1 class="section-title">Seis Sombreros para Pensar (Edward de Bono)</h1>
+      <p class="section-desc">Metodología de pensamiento paralelo para ordenar reuniones comunitarias sin confrontaciones personales.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <h3 style="font-size: 1.1rem;">
+          <span class="hat-swatch" style="background-color: #F8FAFC;"></span>
+          Sombrero Blanco
+        </h3>
+        <p class="eyebrow eyebrow-primary" style="margin-top: 0.4rem;">Hechos, cifras y neutralidad</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted);">Objetivo y verificable: separa los datos comprobados de las opiniones.</p>
+        <ul class="clean-list">
+          <li>¿Qué datos reales tenemos sobre este problema comunitario?</li><li>¿Qué información nos hace falta verificar antes de decidir?</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; font-style: italic; background: var(--surface-warm); padding: 0.65rem; border-radius: 0.5rem;">“En nuestra colonia hay 45 mujeres interesadas en formación técnica y aún no contamos con un espacio techado.”</p>
+      </article>
+      <article class="card">
+        <h3 style="font-size: 1.1rem;">
+          <span class="hat-swatch" style="background-color: #DC2626;"></span>
+          Sombrero Rojo
+        </h3>
+        <p class="eyebrow eyebrow-primary" style="margin-top: 0.4rem;">Emociones, intuición y corazonadas</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted);">Legitima lo que el equipo siente sin tener que justificarlo racionalmente.</p>
+        <ul class="clean-list">
+          <li>¿Qué emoción despierta esta propuesta en la comunidad?</li><li>¿Qué nos dice la intuición sobre la recepción de este proyecto?</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; font-style: italic; background: var(--surface-warm); padding: 0.65rem; border-radius: 0.5rem;">“Siento mucho entusiasmo con la feria artesanal, aunque me inquieta que el horario nocturno genere temor al regreso.”</p>
+      </article>
+      <article class="card">
+        <h3 style="font-size: 1.1rem;">
+          <span class="hat-swatch" style="background-color: #1E293B;"></span>
+          Sombrero Negro
+        </h3>
+        <p class="eyebrow eyebrow-primary" style="margin-top: 0.4rem;">Cautela, riesgos y obstáculos</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted);">Pensamiento crítico protector: anticipa fallos antes de invertir recursos.</p>
+        <ul class="clean-list">
+          <li>¿Qué podría salir mal si ejecutamos esto sin respaldo legal o técnico?</li><li>¿Dónde están los cuellos de botella de presupuesto o tiempo?</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; font-style: italic; background: var(--surface-warm); padding: 0.65rem; border-radius: 0.5rem;">“Si no aseguramos permisos municipales con 3 semanas de antelación, podríamos perder la fecha de la plaza.”</p>
+      </article>
+      <article class="card">
+        <h3 style="font-size: 1.1rem;">
+          <span class="hat-swatch" style="background-color: #EAB308;"></span>
+          Sombrero Amarillo
+        </h3>
+        <p class="eyebrow eyebrow-primary" style="margin-top: 0.4rem;">Optimismo constructivo y valor</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted);">Busca beneficios viables, fortalezas ocultas y oportunidades de crecimiento.</p>
+        <ul class="clean-list">
+          <li>¿Cuál es el mayor beneficio que esta idea traerá en 6 meses?</li><li>¿Qué aliados ganaríamos si damos este primer paso?</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; font-style: italic; background: var(--surface-warm); padding: 0.65rem; border-radius: 0.5rem;">“Si articulamos el taller con Casa de la Mujer, reducimos costos de local y certificamos a las participantes.”</p>
+      </article>
+      <article class="card">
+        <h3 style="font-size: 1.1rem;">
+          <span class="hat-swatch" style="background-color: #059669;"></span>
+          Sombrero Verde
+        </h3>
+        <p class="eyebrow eyebrow-primary" style="margin-top: 0.4rem;">Creatividad y alternativas nuevas</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted);">Rompe lo obvio mediante provocaciones, combinaciones inesperadas e ideas frescas.</p>
+        <ul class="clean-list">
+          <li>¿De qué otra manera completamente distinta podríamos resolver esto?</li><li>¿Cómo combinaríamos tradición textil con venta digital?</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; font-style: italic; background: var(--surface-warm); padding: 0.65rem; border-radius: 0.5rem;">“¿Y si creamos un catálogo interactivo con códigos QR en cada puesto que cuente la historia de la tejedora?”</p>
+      </article>
+      <article class="card">
+        <h3 style="font-size: 1.1rem;">
+          <span class="hat-swatch" style="background-color: #1D4ED8;"></span>
+          Sombrero Azul
+        </h3>
+        <p class="eyebrow eyebrow-primary" style="margin-top: 0.4rem;">Control del proceso y síntesis</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted);">Modera la sesión, ordena los turnos de pensamiento y cierra con acuerdos accionables.</p>
+        <ul class="clean-list">
+          <li>¿Qué sombrero necesitamos usar ahora para destrabar la conversación?</li><li>¿Cuál es la decisión concreta y quién asume el próximo paso?</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; font-style: italic; background: var(--surface-warm); padding: 0.65rem; border-radius: 0.5rem;">“Ya revisamos datos y riesgos; pasemos 5 minutos con Sombrero Verde para resolver el transporte.”</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Ideación SCAMPER</p>
+      <h2 class="section-title">7 Verbos para Innovar Iniciativas Comunitarias</h2>
+      <p class="section-desc">Ejemplos aplicados a talleres de oficios, ferias de emprendedoras y recuperación de parques vecinales.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <p class="eyebrow">S · Sustituir</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">¿Qué material, lugar, horario o rol tradicional puedes cambiar por algo más accesible?</h3>
+        <ul class="clean-list">
+          <li><strong>Taller comunitario de oficios:</strong> Sustituye charlas magistrales de 2 horas por microcápsulas prácticas de 20 minutos entre vecinas.</li><li><strong>Feria barrial de emprendedoras:</strong> Sustituye toldos costosos individuales por módulos compartidos elaborados con bambú y manta.</li><li><strong>Recuperación de parque vecinal:</strong> Sustituye iluminación aislada por luminarias solares mantenidas por brigadas vecinales.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="eyebrow">C · Combinar</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">¿Qué dos servicios, saberes o aliados inesperados puedes unir en una sola experiencia?</h3>
+        <ul class="clean-list">
+          <li><strong>Taller comunitario de oficios:</strong> Combina capacitación en costura con clases breves de costos en Excel y fotografía móvil.</li><li><strong>Feria barrial de emprendedoras:</strong> Combina venta de gastronomía local con rincón de lectura infantil y música acústica.</li><li><strong>Recuperación de parque vecinal:</strong> Combina el parque recuperado con un huerto urbano comunitario y centro de acopio reciclable.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="eyebrow">A · Adaptar</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">¿Qué idea que funciona en otro contexto o ciudad puedes traer a la realidad de tu zona?</h3>
+        <ul class="clean-list">
+          <li><strong>Taller comunitario de oficios:</strong> Adapta el formato de &quot;círculos de cuidado infantil rotativo&quot; para que las madres asistan sin barreras.</li><li><strong>Feria barrial de emprendedoras:</strong> Adapta catálogos digitales tipo mercado móvil para recibir pedidos por WhatsApp antes del evento.</li><li><strong>Recuperación de parque vecinal:</strong> Adapta señalética ilustrada con íconos universales para orientar a adultos mayores y niñez.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="eyebrow">M · Modificar / Magnificar</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">¿Qué puedes ampliar, hacer más visible, más rápido o más memorable?</h3>
+        <ul class="clean-list">
+          <li><strong>Taller comunitario de oficios:</strong> Magnifica el cierre con una pasarela o muestra abierta donde las familias celebren los logros.</li><li><strong>Feria barrial de emprendedoras:</strong> Modifica la señalización de entrada con un arco colorido que guíe el recorrido completo.</li><li><strong>Recuperación de parque vecinal:</strong> Amplía la participación invitando a escuelas cercanas a pintar murales identitarios.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="eyebrow">P · Poner en otro uso</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">¿Cómo reutilizar recursos subutilizados de la comunidad para un propósito nuevo?</h3>
+        <ul class="clean-list">
+          <li><strong>Taller comunitario de oficios:</strong> Usa salones parroquiales o canchas en horarios de mañana entre semana para mentorías.</li><li><strong>Feria barrial de emprendedoras:</strong> Reutiliza empaques de vidrio o cartón limpio como materia prima para talleres demostrativos.</li><li><strong>Recuperación de parque vecinal:</strong> Convierte un muro olvidado en pizarra comunitaria para anuncios de empleo y cultura.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="eyebrow">E · Eliminar</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">¿Qué paso burocrático, costo o fricción puedes quitar sin perder calidad?</h3>
+        <ul class="clean-list">
+          <li><strong>Taller comunitario de oficios:</strong> Elimina formularios largos en papel y reemplázalos por registro guiado por voz o enlace breve.</li><li><strong>Feria barrial de emprendedoras:</strong> Elimina plásticos de un solo uso promoviendo recipientes retornables entre locatarias.</li><li><strong>Recuperación de parque vecinal:</strong> Elimina barreras físicas y gradas innecesarias para garantizar acceso universal.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="eyebrow">R · Reordenar / Invertir</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">¿Qué pasa si inviertes el orden tradicional o el protagonismo de quienes participan?</h3>
+        <ul class="clean-list">
+          <li><strong>Taller comunitario de oficios:</strong> Invierte la dinámica: empieza creando un prototipo en 15 minutos y luego explica la teoría.</li><li><strong>Feria barrial de emprendedoras:</strong> Reordena el evento para que primero ocurra una rueda de alianzas entre emprendedoras.</li><li><strong>Recuperación de parque vecinal:</strong> Deja que niñas, niños y jóvenes dibujen primero el mapa ideal del parque antes del diseño adulto.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow eyebrow-primary">Manual de Facilitación Vol. 2</p>
+      <h2 class="section-title">10 Herramientas Fundamentales de Creatividad</h2>
+    </div>
+
+    <div class="grid-2">
+      <article class="card card-warm">
+        <p class="eyebrow">01 · Divergente · Alex Osborn / Variante estructurada</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Brainstorming y Brainwriting</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Lluvia de ideas libre sin críticas tempranas; el Brainwriting permite escribir primero en silencio para dar voz a personas introvertidas.</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Define un reto en forma de pregunta &quot;¿Cómo podríamos...?&quot; y fija un mínimo de 20 ideas en 8 minutos.</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">02 · Mixto · Dinámica de convergencia progresiva</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Técnica 4x4x4</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Combina ideación individual con consenso grupal acelerado hasta seleccionar las propuestas más sólidas.</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Cada persona escribe 4 ideas; en parejas eligen 4; luego en cuartetos negocian y priorizan las 4 finales.</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">03 · Divergente · Tony Buzan</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Mapas Mentales (IOB)</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Representación radial con una Idea Ordenadora Básica (IOB) al centro, ramas jerárquicas, colores e imágenes clave.</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Coloca el tema central, traza 4–6 ramas principales con una sola palabra clave por línea e integra íconos visuales.</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">04 · Divergente · Bob Eberle</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Método SCAMPER</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Lista de verificación de 7 verbos de transformación (Sustituir, Combinar, Adaptar, Modificar, Poner en otro uso, Eliminar, Reordenar).</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Toma un servicio o producto existente y somételo secuencialmente a cada pregunta para detectar mejoras rápidas.</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">05 · Mixto · Fritz Zwicky</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Análisis Morfológico</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Matriz combinatoria que descompone un reto en atributos independientes y cruza opciones para hallar soluciones inéditas.</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Lista 3 o 4 variables (ej. público, canal, formato, alianza) con 3 opciones cada una y combina rutas al azar.</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">06 · Convergente · Pensamiento analítico creativo</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Fraccionar el Problema</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Divide un reto abrumador en subproblemas manejables para desbloquear soluciones parciales inmediatas.</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Separa el desafío en piezas pequeñas (logística, financiamiento, convocatoria) y asigna un responsable por pieza.</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">07 · Divergente · Edward de Bono</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Provocación (&quot;Po&quot;)</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Introduce una afirmación deliberadamente absurda o ilógica (&quot;Po: los talleres no tienen horario&quot;) para salir de carriles mentales habituales.</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Formula una idea extrema con &quot;Po&quot; y extrae al menos dos principios prácticos que sí sean aplicables.</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">08 · Divergente · Charles Whiting</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Relaciones Forzadas</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Conecta el problema real con un objeto o concepto completamente ajeno para generar metáforas e innovaciones frescas.</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Elige una palabra al azar (ej. &quot;telar&quot; o &quot;colmena&quot;), lista 5 características y tradúcelas en ideas para tu proyecto.</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">09 · Convergente · Edward de Bono</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Seis Sombreros para Pensar</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Ordena la conversación grupal haciendo que todo el equipo adopte el mismo enfoque mental al mismo tiempo.</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Asigna tiempos breves por color (Blanco datos, Rojo emoción, Negro riesgos, Amarillo valor, Verde ideas, Azul cierre).</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">10 · Mixto · Paulo Benetti</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.15rem;">Mitodología Creativa</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.92rem; color: var(--muted);">Usa arquetipos mitológicos (El Oráculo, Las Sirenas, Minerva, Circe y Hércules) para diagnosticar dilemas, tentaciones y estrategias de equipo.</p>
+        <p style="margin-top: 0.65rem; font-size: 0.88rem;"><strong>Cómo aplicarla:</strong> Pregúntate qué diría Minerva (sabiduría estratégica) o qué &quot;Sirena&quot; distrae al equipo de su propósito principal.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gestion-municipal" class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Articulación Institucional</p>
+      <h1 class="section-title">Las 5 Gerencias de la Municipalidad de Guatemala</h1>
+      <p class="section-desc">Competencias, dependencias clave y canales de gestión ciudadana presentados en el Diplomado EFCI.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <p class="eyebrow eyebrow-primary">Lic. Andrés Cifuentes (Acuerdo COM-036-2023)</p>
+        <h2 style="margin-top: 0.35rem; font-size: 1.25rem;">Gerencia de Desarrollo Social</h2>
+        <p style="margin-top: 0.5rem; font-size: 0.92rem; color: var(--muted);">Impulsa el bienestar humano, la autonomía económica femenina, la formación técnica, la cultura y la convivencia pacífica.</p>
+        <ul class="clean-list">
+          <li>4 Casas de la Mujer y Dirección Municipal de la Mujer (DMM).</li><li>Bus del Empleo y más de 70 cursos técnicos certificados.</li><li>Escuelas Taller, Munitec, Cultura y Comercio Popular.</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.84rem;"><strong>Canal ciudadano:</strong> Acercamiento directo en Casas de la Mujer, Centros Munitec o Alcaldías Auxiliares de zona.</p>
+        <div style="margin-top: 0.85rem;">
+          <a class="btn btn-secondary" href="/assets/aistudio/1._Gerencia_de_Desarrollo_Social__Lic._Andres_Cifuenes_1ed3bf96.pdf" target="_blank" rel="noopener noreferrer">Abrir guía oficial (PDF)</a>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow eyebrow-primary">Ing. Maynor Rafael López Contreras</p>
+        <h2 style="margin-top: 0.35rem; font-size: 1.25rem;">Gerencia de Operaciones y Obras</h2>
+        <p style="margin-top: 0.5rem; font-size: 0.92rem; color: var(--muted);">Opera bajo el modelo &quot;Coordina, Ejecuta, Responde&quot; para atender infraestructura barrial, bacheo, drenajes y obras comunitarias.</p>
+        <ul class="clean-list">
+          <li>Integra 13 unidades operativas especializadas en respuesta urbana.</li><li>Ruta clara de 5 pasos desde la necesidad vecinal hasta la ejecución municipal.</li><li>Checklist de 6 preguntas clave para presentar solicitudes comunitarias sin retrasos.</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.84rem;"><strong>Canal ciudadano:</strong> Tel. 2285-8821, Alcaldías Auxiliares o redes oficiales @Obras_MuniGuate.</p>
+        <div style="margin-top: 0.85rem;">
+          <a class="btn btn-secondary" href="/assets/aistudio/2._Gerencia_de_Operaciones_y_Obras_2026_bb00a977.pdf" target="_blank" rel="noopener noreferrer">Abrir guía oficial (PDF)</a>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow eyebrow-primary">Arq. Douglas Guerrero</p>
+        <h2 style="margin-top: 0.35rem; font-size: 1.25rem;">Gerencia Municipal Administrativa (GMA)</h2>
+        <p style="margin-top: 0.5rem; font-size: 0.92rem; color: var(--muted);">Gestiona recursos internos, talento humano y coordinación por resultados (metodología MCI / 4DX) orientada a valor público.</p>
+        <ul class="clean-list">
+          <li>11 dependencias y 1,046 personas colaboradoras (39% mujeres / 61% hombres).</li><li>Articula el embudo participativo: COCODE → COMUDE → CODEDE.</li><li>Emplea la Ficha de Articulación y matriz interinstitucional para priorizar demanda.</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.84rem;"><strong>Canal ciudadano:</strong> Canalización mediante COCODE de zona hacia COMUDE y Ficha de Articulación institucional.</p>
+        <div style="margin-top: 0.85rem;">
+          <a class="btn btn-secondary" href="/assets/aistudio/3._Gerencia_Administrativa__Arq_Douglas_Guerrero_26e394ec.pdf" target="_blank" rel="noopener noreferrer">Abrir guía oficial (PDF)</a>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow eyebrow-primary">Visión 250 Años Ciudad de Guatemala</p>
+        <h2 style="margin-top: 0.35rem; font-size: 1.25rem;">Gerencia de Planificación</h2>
+        <p style="margin-top: 0.5rem; font-size: 0.92rem; color: var(--muted);">Diseña el crecimiento ordenado de una ciudad de 228 km² que atiende a 3.5 millones de personas y concentra el 50% del PIB y 77% de la SAT.</p>
+        <ul class="clean-list">
+          <li>5 Pilares: Desconcentrar (Distritos de Oportunidad) y Fortalecer (36 Vecindarios Prósperos).</li><li>Integrar el Gran Distrito Verde (+26,000 árboles) e Impulsar Gobernanza de Datos (Certificación WWC Plata).</li><li>Conectar mediante movilidad multimodal: Transmetro, TuBus, AeroMetro, Metro y Ciclovías.</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.84rem;"><strong>Canal ciudadano:</strong> Mesas técnicas de Vecindarios Prósperos y Dirección de Planificación Urbana.</p>
+        <div style="margin-top: 0.85rem;">
+          <a class="btn btn-secondary" href="/assets/aistudio/4._Gerencia_de_Planificacio_n_2026_fd1ab2df.pdf" target="_blank" rel="noopener noreferrer">Abrir guía oficial (PDF)</a>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow eyebrow-primary">Sr. Ricardo de la Torre</p>
+        <h2 style="margin-top: 0.35rem; font-size: 1.25rem;">Gerencia Ejecutiva</h2>
+        <p style="margin-top: 0.5rem; font-size: 0.92rem; color: var(--muted);">Articula asuntos públicos, cooperación internacional, atracción de inversión, atención directa al vecino y respuesta ante emergencias.</p>
+        <ul class="clean-list">
+          <li>Gestión de cooperación nacional e internacional para proyectos de ciudad.</li><li>Vínculo directo con el sector productivo para competitividad y empleo.</li><li>Respaldo operativo del Cuerpo de Bomberos Municipales (CBM, 13 estaciones + 1 central).</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.84rem;"><strong>Canal ciudadano:</strong> Ventanillas de Atención al Vecino y Dirección de Cooperación Internacional.</p>
+        <div style="margin-top: 0.85rem;">
+          <a class="btn btn-secondary" href="/assets/aistudio/5._GERENCIA_EJECUTIVA_a3242f84.pdf" target="_blank" rel="noopener noreferrer">Abrir guía oficial (PDF)</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Acción Comunitaria</p>
+      <h2 class="section-title">Ciclo de Microproyectos en 5 Pasos</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <p class="eyebrow">Paso 01</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.1rem;">Clasificación e Identificación</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted);">Prioriza una problemática sentida por la comunidad evaluando urgencia, población beneficiaria y recursos locales.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Paso 02</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.1rem;">Diseño de Perfil y Metas SMART</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted);">Redacta objetivos Específicos, Medibles, Alcanzables, Relevantes y con Tiempo definido junto a un presupuesto básico.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Paso 03</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.1rem;">Organización y Ejecución</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted);">Asigna roles según talentos (Rojo, Azul, Amarillo), calendariza actividades y gestiona alianzas institucionales.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Paso 04</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.1rem;">Informe Final y Evaluación</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted);">Documenta evidencias, asistencia e indicadores de logro para rendir cuentas con transparencia ante la comunidad y aliados.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Paso 05</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.1rem;">Sostenibilidad y Agentes de Cambio</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted);">Instala capacidades locales para que el proyecto continúe vivo y forme nuevas lideresas comunitarias.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow eyebrow-primary">Directorio de Alianzas</p>
+      <h2 class="section-title">Instituciones y Redes de Apoyo en Guatemala</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card card-warm">
+        <p class="eyebrow">Medio ambiente · MARN</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Ministerio de Ambiente y Recursos Naturales</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Educación ambiental, reforestación comunitaria y gestión de cuencas.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">marn.gob.gt · 7 Av. 03-67 Zona 13</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Medio ambiente · CONAP</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Consejo Nacional de Áreas Protegidas</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Conservación de biodiversidad y gestión participativa de áreas verdes.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">conap.gob.gt · 5 Av. 6-06 Zona 1</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Medio ambiente · INAB · FUNDAECO</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Instituto Nacional de Bosques / MAGA / FUNDAECO</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Viveros comunitarios, huertos urbanos, agroecología y ecodesarrollo.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">inab.gob.gt · fundaecoguate.org</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Medio ambiente · Alianza Ambiental</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Defensores de la Naturaleza / CALMECAC / Sotz’il / PNUD</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Resiliencia climática local, saberes indígenas y apoyo técnico en sostenibilidad.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">defensores.org.gt · undp.org/es/guatemala</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Mujeres y autonomía · SEPREM</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Secretaría Presidencial de la Mujer</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Políticas públicas de equidad, liderazgo cívico y autonomía económica.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">seprem.gob.gt · 4 Calle 7-37 Zona 1</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Mujeres y autonomía · DEMI · SOSEP</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Defensoría de la Mujer Indígena / SOSEP</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Acompañamiento integral, derechos de mujeres indígenas y programas sociales.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">demi.gob.gt · sosep.gob.gt</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Mujeres y autonomía · GGM · CICAM</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Grupo Guatemalteco de Mujeres / CICAM / Sobrevivientes</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Prevención de violencias, atención psicosocial, asesoría legal y refugios.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">ggm.org.gt · cicam.org.gt · sobrevivientes.org</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Mujeres y autonomía · FES · UNAMG</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">FES / MTM / UNAMG</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Formación política ciudadana, derechos laborales y memoria histórica de mujeres.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">guatemala.fes.de · unamg.org</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Desarrollo social · FUNDAP · FCC</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">FUNDAP y Fundación Castillo Córdova</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Microfinanzas, salud comunitaria, nutrición y fortalecimiento educativo.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">fundap.com · fundacioncastillocordova.org</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Desarrollo social · Red Niñez y Comunidad</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Ayuda en Acción / World Vision / ChildFund / Plan / Save the Children</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Protección integral comunitaria, liderazgo juvenil y proyectos escolares.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">ayudaenaccion.org · worldvision.org.gt · plan-international.org</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Desarrollo social · EDUCO · PRODESSA</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">EDUCO / PRODESSA / CEIPA</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Educación popular, metodologías participativas y desarrollo comunitario.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">educo.org · prodessa.edu.gt</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Cultura · MCD · ADESCA</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Ministerio de Cultura y Deportes / ADESCA</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Fondos concursables para artes comunitarias, patrimonio y casas culturales.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">mcd.gob.gt · adesca.org.gt</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Cultura · Paiz · PACUNAM</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Fundación Paiz / PACUNAM / Sotz’il / Oxlajuj N’oj</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Arte contemporáneo, educación estética, cosmovisión y gestión cultural.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">fundacionpaiz.org.gt · pacunam.org</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Emprendimiento y voluntariado · DMM · Génesis</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">Dirección Municipal de la Mujer &amp; Génesis Empresarial</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Capacitación técnica municipal, capital semilla, microcrédito y mentoría.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">muniguate.com · genesisempresarial.org</p>
+      </article>
+      <article class="card card-warm">
+        <p class="eyebrow">Emprendimiento y voluntariado · CONJUVE · REDINJOL</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.05rem;">CONJUVE / REDINJOL / Mujeres Líderes por Fraijanes</h3>
+        <p style="margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted);">Redes juveniles, voluntariado cívico y articulación de lideresas locales.</p>
+        <p style="margin-top: 0.55rem; font-size: 0.8rem; font-family: var(--font-mono); color: var(--app-primary);">conjuve.gob.gt</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="empleo-prevencion" class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Autonomía Económica</p>
+      <h1 class="section-title">Empleabilidad, CV ATS y Respiración 4-4-4-4</h1>
+      <p class="section-desc">Estrategias prácticas para proyectar tu perfil profesional con claridad y serenidad.</p>
+    </div>
+
+    <div class="grid-4">
+      <article class="card card-warm">
+        <h3 style="color: var(--app-primary); font-size: 1.15rem;">Saber</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted);">Conocimientos técnicos, metodologías de facilitación y formación certificada.</p>
+      </article>
+      <article class="card card-warm">
+        <h3 style="color: var(--app-primary); font-size: 1.15rem;">Saber Ser</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted);">Ética, inteligencia emocional, asertividad y actitud colaborativa.</p>
+      </article>
+      <article class="card card-warm">
+        <h3 style="color: var(--app-primary); font-size: 1.15rem;">Saber Hacer</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted);">Experiencias prácticas, diseño de microproyectos y logros medibles.</p>
+      </article>
+      <article class="card card-warm">
+        <h3 style="color: var(--app-primary); font-size: 1.15rem;">Querer</h3>
+        <p style="margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted);">Iniciativa, propósito profesional y constancia en la búsqueda activa.</p>
+      </article>
+    </div>
+
+    <div class="grid-2" style="margin-top: 1.5rem;">
+      <article class="card">
+        <h2 style="font-size: 1.2rem;">Reglas Clave de Optimización ATS</h2>
+        <ul class="clean-list">
+          <li>Nombra el archivo profesionalmente: Nombre_Apellido_Puesto.pdf (evita &quot;CV_final_v3.pdf&quot;).</li><li>Usa jerarquía de texto limpia de una columna sin gráficos ni tablas complejas que bloqueen lectores ATS.</li><li>Incorpora palabras clave exactas de la vacante dentro de tus logros y competencias.</li><li>Respalda tu CV con Carta de Presentación breve (77% de reclutadores valoran el contexto personal y 72% destacan la claridad de propósito) y un Pitch de 30 segundos.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 style="font-size: 1.2rem;">Preguntas Frecuentes de Entrevista y Respiración 4-4-4-4</h2>
+        <p style="margin-top: 0.45rem; font-size: 0.88rem; color: var(--muted);">Antes de responder o presentar tu Pitch de 30s, realiza 2 ciclos de respiración cuadrada: 4s inhalar · 4s sostener · 4s exhalar · 4s pausa.</p>
+        <ul class="clean-list">
+          <li><strong>Cuéntame sobre ti:</strong> Responde con tu Pitch de 30s: formación clave, experiencia práctica en facilitación/gestión y qué valor aportas hoy al puesto.</li><li><strong>¿Cómo manejaste un conflicto o reto en equipo?:</strong> Aplica método STAR (Situación, Tarea, Acción asertiva y Resultado) destacando escucha activa y acuerdos claros.</li><li><strong>¿Cuál es tu mayor fortaleza y área de mejora?:</strong> Respalda tu fortaleza con un logro concreto y muestra cómo gestionas activamente tu área de mejora con aprendizaje continuo.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Cuidado y Prevención</p>
+      <h2 class="section-title">El Semáforo del Riesgo (RdR)</h2>
+      <p class="section-desc">Instrumento para identificar relaciones saludables, señales tempranas de alerta y rutas de protección inmediata.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card" style="background-color: #ECFDF5; border-color: #059669;">
+        <p class="eyebrow" style="color: #059669;">VÍNCULO SALUDABLE · CONSTRUCCIÓN SEGURA</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.3rem;">Zona Verde</h3>
+        <p style="margin-top: 0.35rem; font-size: 0.9rem; color: var(--muted);">Relaciones basadas en libertad, cuidado mutuo y dignidad</p>
+        <ul class="clean-list">
+          <li><strong>Comunicación:</strong> Diálogo abierto y asertivo donde ambas partes expresan ideas sin miedo.</li><li><strong>Respeto:</strong> Aceptación genuina de límites personales, tiempos y decisiones propias.</li><li><strong>Identidad:</strong> Cada persona conserva sus proyectos, amistades, metas y voz propia.</li><li><strong>Confianza:</strong> Acuerdos claros que brindan tranquilidad emocional y seguridad mutua.</li>
+        </ul>
+        <p style="margin-top: 0.85rem; font-size: 0.86rem;"><strong>Acción recomendada:</strong> Fortalece estos hábitos de comunicación asertiva y compártelos como referente en tu comunidad.</p>
+      </article>
+      <article class="card" style="background-color: #FFFBEB; border-color: #D97706;">
+        <p class="eyebrow" style="color: #D97706;">PRECAUCIÓN · SEÑALES TEMPRANAS DE ALERTA</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.3rem;">Zona Amarilla</h3>
+        <p style="margin-top: 0.35rem; font-size: 0.9rem; color: var(--muted);">Conductas sutiles que erosionan la autoestima y requieren límites inmediatos</p>
+        <ul class="clean-list">
+          <li><strong>Desconexión:</strong> Indiferencia emocional, silencios punitivos o falta de escucha cuando expresas necesidades.</li><li><strong>Desconsideración:</strong> Bromas hirientes, minimización de tus logros o invalidación de lo que sientes.</li><li><strong>Desdibujamiento:</strong> Dejar poco a poco actividades propias o ceder decisiones por evitar enojo ajeno.</li><li><strong>Sospechas:</strong> Celos disfrazados de &quot;cuidado&quot;, revisión del teléfono o cuestionamientos constantes.</li>
+        </ul>
+        <p style="margin-top: 0.85rem; font-size: 0.86rem;"><strong>Acción recomendada:</strong> Nombra lo que incomoda con asertividad, establece límites firmes y conversa con tu red de apoyo confiable.</p>
+      </article>
+      <article class="card" style="background-color: #FEF2F2; border-color: #DC2626;">
+        <p class="eyebrow" style="color: #DC2626;">ALERTA ALTA · PELIGRO Y ACCIÓN INMEDIATA</p>
+        <h3 style="margin-top: 0.35rem; font-size: 1.3rem;">Zona Roja</h3>
+        <p style="margin-top: 0.35rem; font-size: 0.9rem; color: var(--muted);">Violencia explícita o control coercitivo que vulnera tu integridad y derechos</p>
+        <ul class="clean-list">
+          <li><strong>Agresión:</strong> Daño físico, verbal, gritos, humillaciones públicas o intimidación con objetos.</li><li><strong>Abuso:</strong> Violencia psicológica, patrimonial, económica o sexual bajo presión.</li><li><strong>Aislamiento:</strong> Prohibición o boicot activo para alejarte de familia, amistades o espacios formativos.</li><li><strong>Control:</strong> Vigilancia de ingresos, vestimenta, horarios, desplazamientos y amenazas.</li>
+        </ul>
+        <p style="margin-top: 0.85rem; font-size: 0.86rem;"><strong>Acción recomendada:</strong> No estás sola: activa de inmediato redes institucionales de apoyo (DEMI, GGM, Ministerio Público, Policía Nacional 110 / 1572).</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <p style="font-family: var(--font-display); font-weight: 700;">EFCI Guatemala — Diplomado de Facilitadoras de la Creatividad e Innovación</p>
+        <p style="margin-top: 0.25rem; font-size: 0.82rem; color: var(--muted);">Memoria formativa interactiva · 5 Módulos · 14 Sesiones · Articulación Comunitaria y Municipal</p>
+      </div>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="#inicio">Inicio</a>
+        <a href="#sesiones">Módulos y Sesiones</a>
+        <a href="#caja-creativa">Caja Creativa</a>
+        <a href="#gestion-municipal">Gestión Municipal</a>
+        <a href="#empleo-prevencion">Empleo y Prevención</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p><strong>copy rigth 2026 Claudina Rivera</strong></p>
+      <p style="font-family: var(--font-mono); text-transform: uppercase;">EFCI Guatemala</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
