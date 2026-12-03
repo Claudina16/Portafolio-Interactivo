@@ -7,4 +7,3 @@ coverage/
 *.zip
 .env*
 !.env.example
-public/assets/aistudio/
